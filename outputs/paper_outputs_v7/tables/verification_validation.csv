@@ -1,0 +1,13 @@
+type,check,what is tested,result
+Verification,V1 Belief,"Onset belief equals B(1, 1+tau)/B(1, 1) = 1/(1+tau)",0.2000 vs 0.2000
+Verification,V2 Carrier threshold,Numerical switch belief equals Eq. (5),0.1981 vs 0.1981
+Verification,V3 Calibration,Numerical theta at indifference equals Eq. (6),57.68 vs 57.68
+Verification,V4 Unique equilibrium,"Pure Nash equilibria at 1,001 beliefs (iterated strict dominance)",one at every belief (0 exceptions)
+Verification,V5 Learning dynamics,Logit replicator paths from 500 random starts and beliefs reach the equilibrium,500 of 500
+Verification,V6 Simulation precision,S4C gain over S0 across 20 independent replications (95% CI),"USD 1,729 (1,687 to 1,772)"
+Input consistency,V7 Transit via Suez,Port-to-port mean reproduces the assumed legs (about 40 days),40.0 d
+Input consistency,V8 Extra days via Cape,Cape minus Suez mean within the reported 10-14 extra days (ITF 2024; Notteboom et al. 2024; Al-Amin et al. 2025),12.0 d
+Calibration target,V9 Carrier switch,Game predicts diversion in the first closed week (theta calibrated),week ending 2023-12-24
+Validation,V10 No false alarm,"Advice in the 259 open weeks 2019-2023, incl. the Suez blockage of March 2021",buffer advised in 0 (S4C) and 0 (S4) of 259; max p = 0.054; causal baseline gives the same regime (0 weeks differ)
+Validation,"V11 Carrier timing, exogenous clock",Clock starts with the first attack on a merchant ship (19 Nov 2023); major lines paused Red Sea transits on 15-16 Dec 2023,"early: theta = 0 predicts diversion from 2023-12-03, theta = 59 from 2023-11-19 (misfit)"
+Validation,V12 Air freight,Partial-air break-even vs reported use of air and sea-air in the crisis (Notteboom et al. 2024),inconsistent unless under 4.5% of a load averts the order penalty

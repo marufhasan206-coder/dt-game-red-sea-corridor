@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Code and data: A Digital Twin-Driven Game-Theoretic Framework for Adaptive Supply Chain Resilience Under Disruption and Uncertainty"
+authors:
+  - family-names: Hossain
+    given-names: Mahia
+    affiliation: "Bangladesh University of Engineering and Technology (BUET)"
+  - family-names: Hasan
+    given-names: "A.S.M Maruf"
+    affiliation: "Bangladesh University of Engineering and Technology (BUET)"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-27"
+preferred-citation:
+  type: conference-paper
+  title: "A Digital Twin-Driven Game-Theoretic Framework for Adaptive Supply Chain Resilience Under Disruption and Uncertainty: An Application to the Bangladesh-EU Garment Corridor"
+  authors:
+    - family-names: Hossain
+      given-names: Mahia
+    - family-names: Hasan
+      given-names: "A.S.M Maruf"
+  collection-title: "Proceedings of the 9th Bangladesh International Conference on Industrial Engineering and Operations Management"
+  conference:
+    name: "9th IEOM Bangladesh International Conference"
+    city: Dhaka
+    country: BD
+    date-start: "2026-12-26"
+    date-end: "2026-12-27"
+  publisher:
+    name: "IEOM Society International"
+  year: 2026

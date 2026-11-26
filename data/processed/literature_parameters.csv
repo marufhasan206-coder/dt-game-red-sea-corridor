@@ -1,0 +1,33 @@
+symbol,group,parameter,base,low,high,unit,used_in,source,note
+v_kg,cargo,Garment FOB value per kg (EU imports from Bangladesh),16.07,16.07,16.88,USD/kg,payoffs,"Eurostat Comext DS-045409: EU imports of HS 61-62 from Bangladesh, 2024 EUR 18.32 bn / 1.234 bn kg = EUR 14.84/kg at the ECB 2024 average 1.0824 USD/EUR",2024 value; 2023 (EUR 15.62/kg at 1.0813) as upper
+q_feu,cargo,Garment load per 40-ft container,8000,6000.0,10000.0,kg/FEU,payoffs,Assumption,tested +/-25%
+V_feu,cargo,Cargo FOB value per container,128560,96420.0,160700.0,USD/FEU,payoffs,Derived: v_kg x q_feu,
+T_feeder,transit,Chattogram to transshipment hub incl. dwell (feeder leg),20,15.0,24.0,days,SIMIO,"Assumption (feeder to a hub such as Singapore, Port Klang or Colombo: Saha and Khalil 2025)","SIMIO: Random.Triangular(15, 20, 24)"
+T_suez,transit,Hub to North Europe via Suez (mainline leg),20,16.0,25.0,days,SIMIO,Assumption,"mode at midpoint, SIMIO: Random.Triangular(16, 20, 25)"
+dT_cape,transit,Extra days via Cape of Good Hope,12,10.0,14.0,days,SIMIO,ITF 2024 (about 10 days at 2023 speeds); Notteboom et al. 2024 (12 days Shanghai-Rotterdam); Al-Amin et al. 2025 (12-14 extra days to Europe); Sun et al. 2026 (20-34 days per Asia-Europe round voyage),"SIMIO: Random.Uniform(10, 14)"
+T_air,transit,Air transit Dhaka to Europe,3,2.0,7.0,days,SIMIO,Assumption,
+T_tol,contract,Delay buyers tolerate without penalty,10,7.0,15.0,days,SIMIO and payoffs,Assumption,
+d_late,contract,Late-delivery discount,0.075,0.05,0.1,fraction of FOB,payoffs,Assumption,
+air_payer,contract,Who pays air freight,exporter,,,rule,payoffs,Assumption (exporter pays when the delay is its own),
+f_pre,freight,Ocean freight Chattogram to Europe before the crisis,1570,1150,1720.0,USD/FEU,payoffs,"Assumption for Chattogram via a transshipment hub; China-North Europe spot about USD 1,150/FEU in mid-November 2023 (USD 4,406 after a 282% rise, Notteboom et al. 2024) as the low end",enters every shipper policy equally (transfer from buyer to carrier)
+s_detour,freight,Carrier detour surcharge as share of base freight,0.40,0.27,1.52,fraction of f_pre,payoffs (policy lever),"Assumption for contract rates (spot rates rose 124-339%, Notteboom et al. 2024)","low assumed; high: Drewry WCI peak USD 3,964/FEU end-Jan 2024 (ITF 2024)"
+c_cape,carrier,Carrier extra cost of Cape routing,272,200.0,350.0,USD/FEU,payoffs,"ITF 2024 (up to USD 272 per FEU into Europe; about 100 t fuel/day; about USD 1m extra fuel per round trip, 12,500 TEU ship)",low/high assumed
+c_suez,carrier,Carrier extra cost of Suez transit during the crisis (war-risk insurance etc.),160,50.0,200.0,USD/FEU,payoffs,"ITF 2024 (up to USD 160 per FEU; war-risk premium 0.05-0.1% of hull value before, about 1% by mid-Jan 2024)",low/high assumed
+p_attack,carrier,Attack probability per Bab el-Mandeb transit,0.0074,0.004,0.012,probability,payoffs and SIMIO,"ITF 2024 (45 attacks on commercial ships, mid-Nov 2023 to 18 Mar 2024) divided by 6,085 Bab el-Mandeb transits in the same period (PortWatch, this study)","all ship types, low/high assumed"
+p_severe,carrier,Share of attacks causing loss of ship or crew,0.067,0.03,0.15,probability,payoffs,"ITF 2024 (3 of 45: Rubymar sank, True Confidence abandoned, Galaxy Leader hijacked)",low/high assumed
+H_hull,carrier,"Hull value of a 12,500 TEU container ship",100000000,60000000.0,150000000.0,USD,payoffs,Assumption,
+n_feu,carrier,FEU carried per mainline voyage,5000,4000.0,6000.0,FEU,payoffs,"Assumption (12,500 TEU at about 80% load)",
+a_norm,air,Air freight Dhaka to Europe in normal times,2.1,2.0,2.2,USD/kg,payoffs,Assumption (standby air is dominated above USD 0.22/kg),
+a_peak,air,Air freight Dhaka to Europe during sea disruption,4.75,3.5,6.0,USD/kg,payoffs,"Assumption (Middle East-Europe air cargo USD 2.03/kg during the crisis, Notteboom et al. 2024)",
+air_cap,air,Air cargo handled at Dhaka per day,650,300.0,700.0,tonnes/day,context,Not modelled,context only
+h,buyer,Inventory holding cost rate,0.25,0.2,0.3,per year,payoffs,Assumption (20-30% a year),
+k_buf,buyer,Buyer buffer: order placed earlier by,14,10.0,21.0,days,SIMIO,Design choice (covers the 10-14 extra Cape days),
+m_retail,buyer,Retail price as a multiple of FOB,3.5,3.0,4.0,x FOB,payoffs,Assumption,only shifts omega; mu is set by gross margins
+L_season,buyer,Selling season length,84,56.0,112.0,days,payoffs,Assumption (12 weeks),
+e_early,buyer,Extra markdown from ordering earlier (forecast error),0.01,0.0,0.02,fraction of FOB per extra week,payoffs,Assumption,
+e_fee,exporter,Standby air contract fee (resilience premium),0.01,0.005,0.02,fraction of FOB per shipment,payoffs,Assumption,
+p_cancel,exporter,Chance a buyer cancels an order delayed beyond 15 days,0.10,0.0,0.3,probability,payoffs,Assumption,without it air freight never beats the discount
+r_salv,exporter,Value recovered from a cancelled order,0.4,0.2,0.6,fraction of FOB,payoffs,Assumption,
+theta,carrier,Carrier safety weight on attack risk,calibrated,,,multiplier on expected attack loss,payoffs,"Calibrated so the twin reproduces the observed diversion share (0.61-0.85, PortWatch, this study)",expected-value costs alone favour transit
+omega,buyer,Variable selling cost share of net retail price,0.1775,0.0,0.35,share,payoff (buyer),Inditex FY2024 gross margin 57.8% (Inditex 2025) as ceiling on contribution; H&M 53.4% (H&M 2025) gives 0.2553; omega = 0 is the no-selling-cost variant,contribution margin mu = m(1-omega)/(1+vat) - 1
+vat,buyer,VAT included in EU retail prices,0.2,0.19,0.23,share,payoff (buyer),"Your Europe (EU), VAT rules and rates: Germany 19%, France 20%, Spain/Netherlands 21%, Italy 22%, Poland 23%",
